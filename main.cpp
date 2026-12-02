@@ -1,5 +1,7 @@
 #include <iostream>
+#include <vector>
 #include <string>
+#include <limits>
 using namespace std;
 class Student {
 public:
@@ -68,26 +70,62 @@ public:
         cout << "Students: " << count << " | Invigilators: " << invigilators() << endl;
     }
 };
-
 int main() {
-    const int NH = 2, NS = 30;
-    Hall halls[NH];
-    Student students[NS];
+    const int SEATS_PER_HALL = 20;           
     string subjects[3] = {"Maths", "Physics", "Chemistry"};
 
-    for (int i = 0; i < NS; i++)                       
-        students[i].set(i + 1, "Student" + to_string(i + 1), subjects[i / 10]);
-    for (int i = 0; i < NH; i++)
-        halls[i].set(i + 1);
-
     try {
-        int capacity = NH * 20;                        
+        int NH, NS;
+
+        cout << "Enter number of halls: ";
+        if (!(cin >> NH) || NH <= 0)
+            throw string("Invalid number of halls!");
+
+        cout << "Enter number of students: ";
+        if (!(cin >> NS) || NS <= 0)
+            throw string("Invalid number of students!");
+
+        int capacity = NH * SEATS_PER_HALL;
         if (capacity < NS)
             throw string("Not enough seats for all students!");
 
+        vector<Hall> halls(NH);
+        vector<Student> students(NS);
+
+      
+        for (int i = 0; i < NS; i++) {
+            int id, choice;
+            string name;
+
+            cout << "\n--- Student " << i + 1 << " ---\n";
+
+            cout << "Enter roll number: ";
+            if (!(cin >> id) || id <= 0)
+                throw string("Invalid roll number!");
+
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Enter name: ";
+            getline(cin, name);
+            if (name.empty())
+                throw string("Name cannot be empty!");
+
+            cout << "Select subject:\n"
+                 << "  1. Maths\n  2. Physics\n  3. Chemistry\n"
+                 << "Choice: ";
+            if (!(cin >> choice) || choice < 1 || choice > 3)
+                throw string("Invalid subject choice!");
+
+            students[i].set(id, name, subjects[choice - 1]);
+        }
+
+   
+        for (int i = 0; i < NH; i++)
+            halls[i].set(i + 1);
+
+     
         for (int i = 0; i < NS; i++)
             for (int h = 0; h < NH; h++)
-                if (halls[h].seatStudent(students[i])) 
+                if (halls[h].seatStudent(students[i]))
                     break;
 
         int totalInvigilators = 0;
@@ -95,6 +133,7 @@ int main() {
             halls[h].show();
             totalInvigilators += halls[h].invigilators();
         }
+
         cout << "\nTotal students seated: " << Student::totalSeated << endl;
         cout << "Total invigilators: " << totalInvigilators << endl;
     }
