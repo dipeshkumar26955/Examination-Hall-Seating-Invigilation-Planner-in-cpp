@@ -1,19 +1,29 @@
-# Examination Hall Seating & Invigilation Planner (C++)
-A simple C++ project that helps automate examination hall seat allocation and invigilator assignment. It reduces manual work by organizing student seating arrangements and planning invigilation duties efficiently.
+# Examination Hall Seating & Invigilation Planner
 
-# Features
-Student seat allocation
-Examination hall management
-Invigilator assignment
-Simple console-based interface
-Fast and easy exam planning
+## About the Project
+A simple console-based C++ project that allocates students to examination halls and creates a seating arrangement while avoiding adjacent students with the same subject.
 
-# Technologies Used
-C++
-File Handling
-OOP Concepts
+## Features
+- Hall and student management using arrays of objects.
+- Row-wise seat allocation.
+- Avoids seating students of the same subject adjacent to each other.
+- Counts seated students using a static member.
+- Assigns invigilators based on the student ratio (1 per 20 students).
+- Exception handling for insufficient seating capacity.
 
-# How to Run
-  g++ main.cpp -o main./main
+## Concepts Used
+- Classes and Objects
+- Arrays of Objects
+- Static Members
+- Loops and Conditional Statements
+- Exception Handling
 
-# AUTHER - DIPESH
+## Technology
+- Language: C++
+- Platform: Console Application
+- File: `main.cpp`
+
+- #Auther - DIPESH 
+
+## Purpose
+To understand object-oriented programming and implement a simple rule-based examination seating system.
